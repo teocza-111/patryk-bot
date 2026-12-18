@@ -27,6 +27,17 @@ const app = new App({ token, signingSecret });
             await say (`Here <@${event.user}>!`)
         }
     });
+
+    app.message('upvote' , async ({ event, say, client }) => {
+        if (event.channel === process.env.CHANNEL_ID) {
+            await client.reactions.add({
+                name: 'upvote',
+                channel: event.channel,
+                timestamp: event.ts
+            });
+        }
+    });
+
     await app.start(process.env.PORT || 3000);
 
      app.logger.info("Your slack bot is running!");
